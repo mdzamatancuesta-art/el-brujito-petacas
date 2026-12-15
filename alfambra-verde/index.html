@@ -1,118 +1,40 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alfambra Verde · Cajas de una pieza</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;500;700&family=Space+Mono:wght@700&display=swap"><style>
-/* Layout: MDZC header, two dark product stages side by side (stacked on phone), controls under each stage */
-:root{--paper:#FBF3E4;--ink:#241C15;--gr:#B31237;--or:#CE642E;--cop:#E2A577;--stage:#2E2E2E;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:Manrope,system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
-html,body{background:var(--paper);color:var(--ink)}
-body{font-family:var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 40px}
-.wrap{max-width:1400px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:16px}
-.tag{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gr);font-weight:700}
-h1{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.05;margin:6px 0 0;text-wrap:balance}
-.sig{display:flex;gap:10px;align-items:center}.sig b{font-family:var(--disp);background:var(--ink);color:var(--paper);padding:4px 12px;border-radius:10px;font-size:18px}
-.sig span{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
-.hint{margin:14px 0 22px;font-size:15px;color:#5A4A3E}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.card{border:3px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);overflow:hidden;background:#fff;min-width:0}
-.stage{position:relative;height:clamp(420px,60vh,640px);background:radial-gradient(ellipse at 50% 45%,#5A5A5A 0%,var(--stage) 72%);cursor:grab;touch-action:none;user-select:none;overflow:hidden}
-.stage:active{cursor:grabbing}
-.lbl{position:absolute;left:16px;top:16px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;z-index:2}
-.cam{position:absolute;left:50%;top:50%;width:0;height:0;perspective:2600px}
-.obj{position:absolute;transform-style:preserve-3d}
-.shadow{position:absolute;left:50%;bottom:9%;width:60%;height:40px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.45);filter:blur(20px)}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 18px;border-top:3px solid var(--ink)}
-.ctl h2{font-family:var(--disp);font-size:22px;margin:0 auto 0 0;font-weight:800}
-.ctl small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:#5A4A3E}
-button{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
-button[aria-pressed="true"]{background:var(--or);color:#fff;border-color:var(--ink)}
-button:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
-.lid{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
-@media (prefers-reduced-motion:reduce){.lid{transition:none}}
-
-.s{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
-.in{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;background:#141519}
-
-
-
-.s{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden}
-.k{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:visible;background:#C2602D}
-
-
-
-
-
-.wrap{max-width:1500px;margin:0 auto}
-.cover{padding-block:24px 8px}
-.ctop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
-.cover h1{font-family:var(--disp);font-weight:800;font-size:clamp(56px,11vw,150px);line-height:.95;letter-spacing:-.03em;margin:8px 0 0}
-.cr{text-align:right}.cr p{font-size:clamp(17px,2vw,26px);font-weight:500;margin:14px 0 0}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
-.ph{margin:0;border:3px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);overflow:hidden;background:#111;min-width:0}
-.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.cov .ph img{aspect-ratio:1/1.05}
-.ph figcaption{background:#fff;border-top:3px solid var(--ink);padding:12px 18px;font-family:var(--disp);font-weight:700;font-size:19px}
-.kb img{animation:kb 18s ease-in-out infinite alternate}
-.kb:nth-child(2) img{animation-delay:-9s}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
-.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:3px solid var(--ink);margin-top:56px}
-.idx a{display:flex;gap:20px;align-items:center;padding:24px 8px;border-bottom:3px solid var(--ink);color:var(--ink);text-decoration:none}
-.idx a:hover span{color:var(--gr)}
-.idx b{font-family:var(--disp);font-size:56px;color:var(--gr);line-height:1}
-.idx span{font-family:var(--disp);font-weight:800;font-size:24px;transition:color .2s}
-.idx small{display:block;font-family:var(--body);font-weight:500;font-size:14px;color:#5A4A3E;margin-top:4px}
-.sl{padding-block:72px 8px}
-.sh{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:24px}
-.st{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4vw,48px);line-height:1.05;margin:6px 0 0;text-wrap:balance}
-.fr{margin:0;border:3px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);overflow:hidden;background:#fff}
-.fr img{display:block;width:100%;height:auto}
-.end{text-align:center;padding-block:100px 40px}
-.end img{width:min(420px,70%);height:auto}
-.gr{font-family:var(--disp);font-weight:800;font-size:40px;margin:24px 0 0}
-.ft{color:#5A4A3E;font-size:14px;margin-top:40px}
-.cover .ctop,.cover .duo{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
-.cover .duo{animation-delay:.15s}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@supports (animation-timeline: view()){
- .sl>*,.idx,.end>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-}
-@media (prefers-reduced-motion:reduce){.kb img,.cover .ctop,.cover .duo,.sl>*,.idx,.end>*{animation:none!important}}
-
-.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:center}
-@media (max-width:820px){.mat{grid-template-columns:1fr}.mat .lab{order:2}}
-.lab{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:n}
-.lab li{counter-increment:n;border-left:4px solid var(--or);padding:4px 0 4px 16px;font-size:16px;line-height:1.45;color:#3A2E25}
-.lab li span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gr);font-weight:700;margin-bottom:4px}
-.lab li span::before{content:counter(n,decimal-leading-zero) " · "}
-.lab li{animation:slide .7s cubic-bezier(.2,.7,.2,1) both;animation-play-state:paused}
-.lab.on li{animation-play-state:running}
-.lab li:nth-child(2){animation-delay:.25s}.lab li:nth-child(3){animation-delay:.5s}.lab li:nth-child(4){animation-delay:.75s}.lab li:nth-child(5){animation-delay:1s}.lab li:nth-child(6){animation-delay:1.25s}.lab li:nth-child(7){animation-delay:1.5s}.lab li:nth-child(8){animation-delay:1.75s}.lab li:nth-child(9){animation-delay:2s}
-.nojs .lab li{animation:none}
-@keyframes slide{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.lab li{animation:none!important}}
-
-.mk{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--or);color:#fff;font:700 26px/50px var(--mono);text-align:center;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .25s;z-index:3}
-.mk.hi{transform:scale(1.5)}
-.lab li{cursor:default}
-.lab li span::before{content:counter(n) "  · "}
-@media (prefers-reduced-motion:no-preference){.mk{animation:pulse 2.4s ease-in-out infinite}}
-@keyframes pulse{0%,100%{box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 0 0 rgba(206,100,46,.6)}50%{box-shadow:0 2px 6px rgba(0,0,0,.5),0 0 0 8px rgba(206,100,46,0)}}
-.nomk .mk{display:none}
-
-:root{--gr:#163E35}
-.tag{color:#163E35}
-button[aria-pressed="true"]{background:#163E35;color:#F3E6C4}
-.stage{background:radial-gradient(ellipse at 50% 45%,#2C5A4E 0%,#0F2722 72%)}
-.v3d{position:absolute;inset:0}.v3d header,.v3d .ctl,.v3d .state,.v3d .hint{display:none!important}.v3d .stage{position:absolute;inset:0;margin:0;height:auto;min-height:0;background:transparent}.v3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}.v3d .bar{position:absolute;left:0;right:0;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px}.v3d .bar button{font:700 13px/1 var(--mono),ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:0;border:2px solid #fff;background:rgba(15,39,34,.82);color:#fff;cursor:pointer}.v3d .bar button[aria-pressed=true]{background:#fff;color:#0F2722}
-.lab li span{color:#163E35}
-.idx b{color:#B31237}.tag{color:#B31237}.idx a:hover span{color:#163E35}
-.ph{background:radial-gradient(ellipse at 50% 45%,#2C5A4E 0%,#0F2722 75%)}
-.ph img{object-fit:contain;padding:6%}
-.fr.duo2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0}
-.fr.duo2 figure{margin:0;border-right:3px solid var(--ink)}.fr.duo2 figure:last-child{border-right:0}
-.fr figcaption{border-top:3px solid var(--ink);padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
-.vt{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.vt th,.vt td{border-bottom:2px solid var(--ink);padding:10px 8px;text-align:left}.vt th{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
-.quad .ph img{aspect-ratio:4/5}
-.ph img.foto{object-fit:cover;padding:0}
-</style></head><body><div class="wrap"><section class="cover"><div class="ctop"><div><div class="tag">Tabacalera Alfambra · diciembre 2026</div><h1>Alfambra Verde</h1></div><div class="cr"><div class="sig"><b>MDZC</b><span>Diseñadora Gráfica</span></div><p>Cajas de una pieza · 5 puros · Propuestas de diseño</p></div></div><div class="duo cov"><figure class="ph kb"><img class="foto" src="i/ph_R_v.webp" alt="Funda vertical"></figure><figure class="ph kb"><img class="foto" src="i/ph_X_v.webp" alt="Puertas al centro"></figure></div></section><nav class="idx" aria-label="Índice"><a href="#pR"><b>01</b><span>Funda vertical<small>Materiales en 3D · fotos</small></span></a><a href="#pP"><b>02</b><span>Dos puertas<small>Materiales en 3D · fotos</small></span></a><a href="#pX"><b>03</b><span>Puertas al centro<small>Materiales en 3D · fotos</small></span></a></nav><section class="sl" id="pR"><div class="sh"><div class="tag">Propuesta 01 · Materiales y acabados</div><h2 class="st">Funda vertical</h2></div><div class="mat"><ol class="lab"><li><span>Cierre</span>Solapa en arco que baja por delante y entra por dentro del frontal. Sin pegatina ni ranura.</li><li><span>Ventana</span>Redonda Ø 30 en la solapa, sobre la anilla. Acetato PET pegado por dentro.</li><li><span>Solapa en arco</span>Patrón de filigrana con medallón y sello en el arco.</li><li><span>Tapa</span>Sello Alfambra.</li><li><span>Frontal</span>Nombre de la vitola y advertencia «Fumar mata» al 30 %.</li><li><span>Laterales</span>Sello y nombre de la vitola en vertical.</li><li><span>Trasera</span>Logo sobre ALFAMBRA y advertencia Anexo I al 40 %.</li><li><span>Base</span>Menores, EAN, lote + ID único y PAP 21.</li><li><span>Acabado</span>Cartoncillo verde · polvo oro · patrón de filigrana · interior crema</li><li><span>Advertencia sanitaria</span>Según RD 579/2017</li></ol><section class="card"><div class="stage" data-box="R"><div class="lbl">Funda vertical</div><div class="v3d" data-q="o=R&w=1&f=1&c=225,165,270,51,60,10" role="img" aria-label="Funda vertical en 3D"></div></div><div class="ctl"><h2>Funda vertical<small>Funda de una pieza · solapa en arco · puros de pie</small></h2></div></section></div></section><section class="sl"><div class="sh"><div class="tag">Propuesta 01 · Fotos de estudio</div><h2 class="st">Funda vertical</h2></div><div class="quad"><figure class="ph"><img class="foto" src="i/ph_R_v.webp" alt="Cerrada · con ventana" loading="lazy"><figcaption>Cerrada · con ventana</figcaption></figure><figure class="ph"><img class="foto" src="i/ph_R_s.webp" alt="Cerrada · sin ventana" loading="lazy"><figcaption>Cerrada · sin ventana</figcaption></figure><figure class="ph"><img class="foto" src="i/ph_R_o.webp" alt="Abierta" loading="lazy"><figcaption>Abierta</figcaption></figure></div></section><section class="sl" id="pP"><div class="sh"><div class="tag">Propuesta 02 · Materiales y acabados</div><h2 class="st">Dos puertas</h2></div><div class="mat"><ol class="lab"><li><span>Cierre</span>Dos puertas en una planta. La delantera, más larga, monta sobre la trasera y su lengüeta con logo entra en ranura.</li><li><span>Puerta delantera</span>Nombre de la vitola entre filetes, sin ventana.</li><li><span>Lengüeta</span>Sello Alfambra en polvo oro.</li><li><span>Puerta trasera</span>Patrón de filigrana con cartela verde: ALFAMBRA · Cosecha Familiar.</li><li><span>Cara superior</span>«Fumar mata» al 30 % con marco negro 3,5 mm.</li><li><span>Cara inferior</span>Advertencia Anexo I al 40 %.</li><li><span>Testeros</span>Menores, EAN, lote + ID único y PAP 21.</li><li><span>Acabado</span>Cartoncillo verde · polvo oro · patrón de filigrana · interior crema</li><li><span>Advertencia sanitaria</span>Según RD 579/2017</li></ol><section class="card"><div class="stage" data-box="P"><div class="lbl">Dos puertas</div><div class="v3d" data-q="o=P&w=0&f=1&c=300,180,260,63.5,10,10&nw=1" role="img" aria-label="Dos puertas en 3D"></div></div><div class="ctl"><h2>Dos puertas<small>Caja horizontal · puros tumbados</small></h2></div></section></div></section><section class="sl"><div class="sh"><div class="tag">Propuesta 02 · Fotos de estudio</div><h2 class="st">Dos puertas</h2></div><div class="quad"><figure class="ph"><img class="foto" src="i/ph_P_s.webp" alt="Cerrada" loading="lazy"><figcaption>Cerrada</figcaption></figure><figure class="ph"><img class="foto" src="i/ph_P_os.webp" alt="Abierta" loading="lazy"><figcaption>Abierta</figcaption></figure></div></section><section class="sl" id="pX"><div class="sh"><div class="tag">Propuesta 03 · Materiales y acabados</div><h2 class="st">Puertas al centro</h2></div><div class="mat"><ol class="lab"><li><span>Cierre</span>Dos puertas desde los laterales que cierran al centro con corte escalonado. Se cierra A y luego B: su lengüeta entra en la ranura de A. Variante con imán.</li><li><span>Ventana</span>Redonda Ø 30 partida entre las dos puertas, sobre la anilla, con aros oro. Acetato PET en cada mitad.</li><li><span>Corte escalonado</span>Las puertas encajan al centro con un escalón y un círculo partido.</li><li><span>Patrón</span>Filigrana en polvo oro sobre las dos puertas, continua.</li><li><span>Contorno</span>Doble filo oro que sigue la forma de cada puerta.</li><li><span>Nombre</span>Vitola en Cormorant sobre la advertencia.</li><li><span>Frontal</span>«Fumar mata» al 30 % con marco negro 3,5 mm.</li><li><span>Trasera y base</span>Anexo I al 40 %, menores, EAN, lote + ID único y PAP 21.</li><li><span>Acabado</span>Cartoncillo verde · polvo oro · patrón de filigrana · interior crema</li><li><span>Advertencia sanitaria</span>Según RD 579/2017</li></ol><section class="card"><div class="stage" data-box="X"><div class="lbl">Puertas al centro</div><div class="v3d" data-q="o=X&w=1&f=1&c=225,165,270,51,60,10" role="img" aria-label="Puertas al centro en 3D"></div></div><div class="ctl"><h2>Puertas al centro<small>Puertas que cierran al centro · puros de pie</small></h2></div></section></div></section><section class="sl"><div class="sh"><div class="tag">Propuesta 03 · Fotos de estudio</div><h2 class="st">Puertas al centro</h2></div><div class="quad"><figure class="ph"><img class="foto" src="i/ph_X_v.webp" alt="Cerrada · con ventana" loading="lazy"><figcaption>Cerrada · con ventana</figcaption></figure><figure class="ph"><img class="foto" src="i/ph_X_s.webp" alt="Cerrada · sin ventana" loading="lazy"><figcaption>Cerrada · sin ventana</figcaption></figure><figure class="ph"><img class="foto" src="i/ph_X_o.webp" alt="Abierta" loading="lazy"><figcaption>Abierta</figcaption></figure></div></section><footer class="end"><img src="i/mdzc.png" alt="MDZC Diseñadora Gráfica"><p class="gr">Gracias</p><p class="ft">Alfambra Verde · Tabacalera Alfambra · diciembre 2026</p></footer></div><script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="v3d.js"></script><script>
-document.querySelectorAll('.v3d').forEach(h=>{try{ALF3D(h,'?'+h.dataset.q)}catch(e){console.error(e)}});
-document.querySelectorAll('.lab').forEach(l=>l.classList.add('on'));
-</script></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alfambra Verde · caja elegida en 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Manrope:wght@400;700&family=Space+Mono:wght@700&display=swap"><style>
+:root{--paper:#FBF3E4;--ink:#241C15;--gr:#B31237;--mono:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,48px)}
+.tag{font:700 12px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--gr)}
+h1{font:800 clamp(34px,6vw,64px)/1 "Bricolage Grotesque",system-ui,sans-serif;margin:10px 0 6px}
+.sub{margin:0 0 22px;max-width:60ch}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.sig{background:var(--ink);color:#fff;padding:8px 12px;font:700 12px var(--mono);letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px}
+.card{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 9px 0 var(--ink);background:#fff}
+.stage{position:relative;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 45%,#2C5A4E 0%,#0F2722 72%)}
+.ft{padding:12px 16px;border-top:3px solid var(--ink)}.ft b{font:700 12px var(--mono);letter-spacing:2px;color:var(--gr);text-transform:uppercase}
+.ft h2{margin:2px 0 0;font:800 22px "Bricolage Grotesque",sans-serif}
+.v3d{position:absolute;inset:0}.v3d header,.v3d .ctl,.v3d .state,.v3d .hint{display:none!important}.v3d .stage{position:absolute;inset:0;aspect-ratio:auto;background:transparent}.v3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.v3d .bar{position:absolute;left:0;right:0;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px}.v3d .bar button{font:700 13px/1 var(--mono);letter-spacing:1.5px;text-transform:uppercase;min-height:44px;padding:0 16px;border:2px solid #fff;background:rgba(15,39,34,.82);color:#fff;cursor:pointer}.v3d .bar button[aria-pressed=true]{background:#fff;color:#0F2722}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-top:34px}
+.ph .card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;padding:6%;background:radial-gradient(ellipse at 50% 45%,#2C5A4E 0%,#0F2722 75%)}
+.end{text-align:center;padding:50px 0 10px}.end img{width:120px}.end p{font:800 40px "Bricolage Grotesque",sans-serif;margin:6px 0}
+</style></head><body><div class="wrap">
+<div class="hd"><div><div class="tag">Alfambra Verde · Cabeza Tumbada 58 × 140</div><h1>Cajas elegidas · puros de pie</h1><p class="sub">01 Dos puertas (arriba y abajo) · 02 Puertas al centro con ventana. Gira las cajas con el dedo.</p></div><div class="sig">MDZC · DISEÑADORA GRÁFICA</div></div>
+<h2 class="sec" style="font:800 30px 'Bricolage Grotesque',sans-serif;margin:34px 0 18px"><span style="color:#B31237;font-family:'Space Mono',monospace">01</span> Dos puertas</h2>
+<div class="grid">
+<section class="card"><div class="stage"><div class="v3d" data-q="o=E&w=0&f=1&c=225,330,330,60,10,70&nw=1"></div></div><div class="ft"><b>3D referencial · interactivo</b><h2>Sin ventana</h2></div></section>
+</div>
+<section class="card" style="margin-top:34px"><img src="i/foto2.webp" alt="Vista realista" style="display:block;width:100%;height:auto"><div class="ft"><b>Vista realista</b><h2>Cerrada · sin ventana</h2></div></section>
+<section class="card trq" style="margin-top:34px"><img src="i/troquel.webp" alt="Troquel abierto con el diseño" style="display:block;width:100%;height:auto;background:#fff;padding:3%"><div class="ft"><b>Troquel abierto · escala 1:1 en el PDF</b><h2>Diseño del troquel · sin ventana</h2></div></section>
+<div class="ph"><figure class="card" style="margin:0"><img src="i/r_s.webp" alt="Cerrada sin ventana"><div class="ft"><b>3D referencial</b><h2>Cerrada · sin ventana</h2></div></figure>
+<figure class="card" style="margin:0"><img src="i/r_o2.webp" alt="Abierta"><div class="ft"><b>3D referencial</b><h2>Abierta</h2></div></figure></div>
+<h2 class="sec" style="font:800 30px 'Bricolage Grotesque',sans-serif;margin:60px 0 18px"><span style="color:#B31237;font-family:'Space Mono',monospace">02</span> Puertas al centro · con ventana</h2>
+<div class="grid">
+<section class="card"><div class="stage"><div class="v3d" data-q="o=C&w=1&f=1&c=225,330,330,60,10,70&nw=1"></div></div><div class="ft"><b>3D referencial · interactivo</b><h2>Con ventana</h2></div></section>
+</div>
+<section class="card" style="margin-top:34px"><img src="i/foto_c2.webp" alt="Vista realista" style="display:block;width:100%;height:auto"><div class="ft"><b>Vista realista</b><h2>Cerrada · con ventana</h2></div></section>
+<div class="ph"><figure class="card" style="margin:0"><img src="i/frontal2.jpg" alt="Cara frontal"><div class="ft"><b>Diseño</b><h2>Cara frontal cerrada</h2></div></figure></div>
+<section class="card trq" style="margin-top:34px"><img src="i/troquel2.webp" alt="Troquel caja 2" style="display:block;width:100%;height:auto;background:#fff;padding:3%"><div class="ft"><b>Troquel abierto · escala 1:1 en el PDF</b><h2>Diseño del troquel · con ventana</h2></div></section>
+<footer class="end"><img src="i/mdzc.png" alt="MDZC"><p>Gracias</p></footer></div>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="v3d.js"></script>
+<script>document.querySelectorAll('.v3d').forEach(h=>{try{ALF3D(h,'?'+h.dataset.q)}catch(e){console.error(e)}});</script></body></html>
